@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CapitalRun — Business Simulation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>CapitalRun</h1>
+        <p class="subtitle">Tick-based business simulation engine</p>
+      </div>
+      <div class="header-actions">
+        <select id="simSelect" aria-label="Select Simulation"></select>
+        <button id="newSimBtn" class="btn secondary">+ New Company</button>
+      </div>
+    </header>
+
+    <div id="statusBanner" class="banner hidden"></div>
+
+    <section id="emptyState" class="card empty-state hidden">
+      <h2>Welcome to CapitalRun</h2>
+      <p>Create your first company to begin allocating capital across R&amp;D, Staffing, Marketing, and Operations.</p>
+      <div class="new-sim-form">
+        <input id="companyNameInput" type="text" placeholder="Company name (e.g. Apex Ventures)" value="Apex Ventures" />
+        <button id="createFirstBtn" class="btn primary">Launch Simulation</button>
+      </div>
+    </section>
+
+    <main id="dashboard" class="hidden">
+      <section class="metrics-grid">
+        <div class="card metric">
+          <span class="label">Tick</span>
+          <strong id="mTick">0</strong>
+        </div>
+        <div class="card metric">
+          <span class="label">Cash on Hand</span>
+          <strong id="mCash">$100,000</strong>
+        </div>
+        <div class="card metric">
+          <span class="label">Last Revenue</span>
+          <strong id="mRevenue">$0</strong>
+        </div>
+        <div class="card metric">
+          <span class="label">Last Net Profit</span>
+          <strong id="mProfit">$0</strong>
+        </div>
+        <div class="card metric">
+          <span class="label">Cash Runway</span>
+          <strong id="mRunway">Sustainable</strong>
+        </div>
+        <div class="card metric">
+          <span class="label">Quality / Awareness / Cap</span>
+          <strong id="mOps">1.00 / 1.00 / 500</strong>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <section class="card">
+          <h2>Capital Allocations &amp; Pricing</h2>
+          <p class="hint">Adjust budgets per tick, then save or advance to simulate the next period.</p>
+          <form id="allocForm" class="alloc-form">
+            <label>
+              R&amp;D ($)
+              <input id="inRd" type="number" min="0" step="500" required />
+            </label>
+            <label>
+              Staffing ($)
+              <input id="inStaffing" type="number" min="0" step="500" required />
+            </label>
+            <label>
+              Marketing ($)
+              <input id="inMarketing" type="number" min="0" step="500" required />
+            </label>
+            <label>
+              Operations ($)
+              <input id="inOperations" type="number" min="0" step="500" required />
+            </label>
+            <label>
+              Unit Price ($)
+              <input id="inPrice" type="number" min="10" step="1" required />
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn secondary">Save Budget</button>
+              <button type="button" id="advanceTickBtn" class="btn primary">Advance Tick &rarr;</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Active Market Events</h2>
+          <div id="eventsList" class="events-list">
+            <p class="muted">No active market events right now.</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>Tick History</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tick</th>
+                <th>Demand</th>
+                <th>Sold</th>
+                <th>Revenue</th>
+                <th>Costs</th>
+                <th>Net Profit</th>
+                <th>Ending Cash</th>
+                <th>Runway</th>
+                <th>Event</th>
+              </tr>
+            </thead>
+            <tbody id="ticksBody">
+              <tr><td colspan="9" class="muted">No ticks simulated yet. Click "Advance Tick" to start.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
